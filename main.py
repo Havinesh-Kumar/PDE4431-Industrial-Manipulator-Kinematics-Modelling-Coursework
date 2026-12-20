@@ -129,7 +129,7 @@ class ArmSim:
         self.l_fingers = [line("black", 2.5) for _ in range(3)]
         self.m_rev = ax.plot([], [], [], "o", ms=11, color=COL["rjoint"], mec="k", zorder=5)[0]
         self.m_pri = ax.plot([], [], [], "s", ms=10, color=COL["pjoint"], mec="k", zorder=5)[0]
-        self.l_path = ax.plot([], [], [], ":", color="#d81b60", lw=1.5, zorder=2)[0]
+        self.l_path = ax.plot([], [], [], ":", color="#d81b60", lw=1.8, zorder=2)[0]
         self.axes_lines = [[ax.plot([], [], [], color=c, lw=1.4, zorder=5)[0] for c in "rgb"] for _ in range(6)]
         self.ball_surf = [None] * 3          # real spheres, redrawn only when a ball moves
         self.ball_drawn = [None] * 3
@@ -239,7 +239,7 @@ class ArmSim:
                 else:
                     ln.set_data_3d([], [], [])
 
-        self.path = (self.path + [tip])[-500:]
+        self.path.append(tip)                     # whole path is kept (Clear path empties it)
         put(self.l_path, *self.path)
         for k in range(3):
             if self.ball_drawn[k] is None or not np.allclose(self.ball_drawn[k], self.balls[k]):
