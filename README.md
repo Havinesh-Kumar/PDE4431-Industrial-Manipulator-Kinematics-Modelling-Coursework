@@ -14,7 +14,7 @@ Everything is written in **Python**, using **NumPy** for the maths and **Matplot
 
 ## Demo video
 
-**Watch on YouTube: https://youtu.be/VIDEO_ID**
+**Watch on YouTube: https://youtu.be/tRXN2xLDT50**
 
 The video explains the robot design, the DH parameters, the code and the full pick and place simulation.
 
